@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Titel im Browser-Tab & bei Google -->
+    <title>Impressum | Engine am KPB ±³ – Das literarische Netzwerk</title>
+    
+    <!-- Suchmaschinen-Input (SEO) -->
+    <meta name="description" content="Das Autoren-Multiversum von Engine am KPB ±³: Ein generationenübergreifendes Netzwerk für Autorinnen, Schreibwerkstatt, kreative Tools, Wettbewerbe und Bücher.">
+    <meta name="author" content="Joanna Elisabeth Beck – Engine am KPB ±³">
+    <meta name="robots" content="index, follow">
+
+    <!-- Vorschau beim Teilen auf WhatsApp, Facebook, LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Autoren-Multiversum | Engine am KPB ±³">
+    <meta property="og:description" content="Entdecke unser literarisches Netzwerk, Schreibwerkzeuge, Quizze und Bücher.">
+    <meta property="og:image" content="favicon.png">
+    <meta property="og:locale" content="de_DE">
+
+    <!-- Favicon im Browser-Tab -->
+    <link rel="icon" type="image/png" href="favicon.png">
+  <link href="https://googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  
+  <style>
+    :root {
+      --bg: #0D0F14;
+      --bg-grad: radial-gradient(circle at 50% 0%, #1C202B 0%, #0D0F14 65%);
+      --card: #151821;
+      --card-hover: #1B1F2B;
+      --gold: #D8B467;
+      --gold-dim: rgba(216, 180, 103, 0.28);
+      --crimson: #B83A2D;
+      --text: #F2ECE1;
+      --muted: #A69E90;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .top-bar {
+      border-bottom: 1px solid var(--gold-dim);
+      padding: 1rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(13, 15, 20, 0.88);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand-mini {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 4.2rem 6% 3rem;
+      text-align: center;
+    }
+    .hero-logo {
+      width: 115px;
+      height: 115px;
+      object-fit: contain;
+      margin-bottom: 1.4rem;
+      filter: drop-shadow(0 10px 25px rgba(216, 180, 103, 0.2));
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: 0.4rem 1.1rem;
+      border-radius: 99px;
+      margin-bottom: 1.4rem;
+    }
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.2rem;
+    }
+    h1 span { color: var(--gold); }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .deco-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem auto 3.5rem;
+      max-width: 420px;
+    }
+    .deco-divider::before, .deco-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .deco-diamond {
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .worlds-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 6% 5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 2rem;
+    }
+    @media (max-width: 520px) {
+      .worlds-container { grid-template-columns: 1fr; }
+    }
+
+    .world-card {
+      background: var(--card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 18px;
+      padding: 2.1rem;
+      position: relative;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .world-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(216, 180, 103, 0.1);
+      border-radius: 13px;
+      pointer-events: none;
+    }
+    .world-card:hover {
+      transform: translateY(-6px);
+      background: var(--card-hover);
+      border-color: var(--gold);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+    .world-card.full-span { grid-column: 1 / -1; }
+
+    .world-domain {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .world-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      line-height: 1.15;
+      margin-bottom: 0.8rem;
+      color: var(--text);
+    }
+    .world-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .media-strip {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .media-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--gold-dim);
+      transition: transform 0.25s;
+    }
+    .media-thumb:hover { transform: scale(1.08); border-color: var(--gold); }
+    .media-wide {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--gold-dim);
+      margin-bottom: 1.2rem;
+    }
+    .logo-placeholder {
+      width: 82px;
+      height: 82px;
+      border-radius: 12px;
+      border: 1px dashed var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      padding: 6px;
+      background: rgba(216, 180, 103, 0.05);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(216, 180, 103, 0.2);
+      color: var(--text);
+    }
+
+    .deco-btn {
+      display: inline-block;
+      text-align: center;
+      padding: 0.85rem 1.5rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 8px;
+      transition: all 0.25s;
+    }
+    .deco-btn:hover { background: var(--gold); color: #0D0F14; }
+    .deco-btn.crimson {
+      border-color: var(--crimson);
+      background: var(--crimson);
+      color: #FFF;
+    }
+    .deco-btn.crimson:hover { background: #9E2F24; }
+
+    .agency-section { max-width: 900px; margin: 0 auto 5rem; padding: 0 6%; }
+    .agency-box {
+      background: linear-gradient(145deg, #181C26 0%, #11131A 100%);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 2.6rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    }
+    .agency-box h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      text-align: center;
+    }
+    .agency-lead {
+      text-align: center;
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      font-size: 0.96rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+    .service-pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 1rem;
+      font-size: 0.85rem;
+    }
+    .service-pill strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+    }
+    .netlify-form {
+      display: grid;
+      gap: 1rem;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .netlify-form input, .netlify-form select, .netlify-form textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: #0D0F14;
+      border: 1px solid var(--gold-dim);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .netlify-form input:focus, .netlify-form select:focus, .netlify-form textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .submit-gold {
+      background: var(--gold);
+      color: #0D0F14;
+      border: none;
+      padding: 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .submit-gold:hover { background: #E6C77E; transform: translateY(-2px); }
+
+    footer {
+      border-top: 1px solid var(--gold-dim);
+      text-align: center;
+      padding: 2rem 6%;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<nav class="top-bar">
+  <a href="index.html" class="brand-mini">MULTIVERSUM · PORTAL</a>
+  <div class="nav-links">
+    <a href="index.html#danielle">Danielle</a>
+    <a href="index.html#anna">Anna</a>
+    <a href="index.html#community">Community</a>
+    <a href="index.html#international">International</a>
+    <a href="index.html#agentur">Jey Bee &amp; Team</a>
+    <a href="index.html" class="nav-back-btn">← Zurück zum Portal</a>
+  </div>
+</nav>
+
+
+  <nav class="top-bar">
+    <div class="brand-mini">MULTIVERSUM · PORTAL</div>
+    <div class="nav-links">
+      <a href="#danielle">Danielle</a>
+      <a href="#anna">Anna</a>
+      <a href="#community">Community</a>
+      <a href="#international">International</a>
+      <a href="#agentur">Jey Bee & Team</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <img src="image_4UnI7v.png" alt="Autoren-Multiversum Logo" class="hero-logo">
+    <div class="eyebrow">Literatur · Satire · Akademie · Digital-Manufaktur</div>
+    <h1>Ein Universum, <span>fünf unverwechselbare Welten</span></h1>
+    <p>
+      Von scharfzüngiger Gesellschafts- und Politikkritik über barocke Art-Déco-Satire in Polen bis hin zu unserer 18-köpfigen Community, dem internationalen Katalog und unserem Komplett-Service für analoge Schriftsteller.
+    </p>
+  </section>
+
+  <div class="deco-divider"><div class="deco-diamond"></div></div>
+
+  <main class="worlds-container">
+
+    <!-- WELT 1: DANIELLE KRACHTPANTHERBARRE -->
+    <article class="world-card" id="danielle">
+      <div>
+        <div class="world-domain">Welt 1 · autorenmultiversum.de</div>
+        <h2>Danielle Krachtpantherbarre</h2>
+        <img src="image_xyTXI9.png" alt="Danielle Krachtpantherbarre Bibliothek" class="media-wide">
+        <p>
+          Gesellschafts- und Politikkritik mit spitzer Feder und schwarzem Humor. Wo andere höflich schweigen, schlägt der Panther zu – analytisch, satirisch und unbestechlich.
+        </p>
+        <div class="media-strip">
+          <img src="image_OxSQ6I.png" alt="Danielle Porträt" class="media-thumb" title="Danielle">
+          <img src="image_gneaK-.png" alt="Panther Siegel Art Deco" class="media-thumb" title="Siegel">
+          <img src="image_sXigwQ.png" alt="Die 4 Perspektiven" class="media-thumb" title="Die 4 Perspektiven">
+        </div>
+        <div class="tag-list">
+          <span class="tag">Politik-Satire</span>
+          <span class="tag">Gesellschaftskritik</span>
+          <span class="tag">Scharfe Feder</span>
+        </div>
+      </div>
+      <a href="https://autorenmultiversum.de" target="_blank" class="deco-btn">Zur Homepage von Danielle →</a>
+    </article>
+
+    <!-- WELT 2: ANNA MITROWSKA (POLEN) -->
+    <article class="world-card" id="anna">
+      <div>
+        <div class="world-domain">Welt 2 · autorenmultiversum.com</div>
+        <h2>Anna Mitrowska (Polen)</h2>
+        <img src="image_C4ijpE.png" alt="Anna Mitrowska im roten Pünktchenmantel" class="media-wide">
+        <p>
+          Gesellschaftskritik aus Polen, inszeniert mit einem Augenzwinkern: Hier melden sich Barockgeister in prachtvollen Art-Déco-Kostümen zu Wort und halten der Gegenwart den Spiegel vor.
+        </p>
+        <div class="media-strip">
+          <div class="logo-placeholder">Platzhalter<br>Logo Anna</div>
+          <div class="logo-placeholder">Platzhalter<br>Werk 1</div>
+          <div class="logo-placeholder">Platzhalter<br>Werk 2</div>
+        </div>
+        <div class="tag-list">
+          <span class="tag">Barockgeister</span>
+          <span class="tag">Art-Déco-Kostüme</span>
+          <span class="tag">Polen · Satire</span>
+        </div>
+      </div>
+      <a href="https://autorenmultiversum.com" target="_blank" class="deco-btn">Zur Welt von Anna Mitrowska →</a>
+    </article>
+
+    <!-- WELT 3: AUTOREN-COMMUNITY & LITERATURAKADEMIE -->
+    <article class="world-card" id="community">
+      <div>
+        <div class="world-domain">Welt 3 · autoren-multiversum.de</div>
+        <h2>Autoren-Community & Literaturakademie</h2>
+        <img src="image_c9esoO.png" alt="Akademie Wappen" class="media-wide" style="object-fit: contain; background: #0D0F14; padding: 10px;">
+        <p>
+          Unsere 18-köpfige Autoren-Community mit eigenem Werkkatalog, den tiefgründigen <strong>7-W-Analysen</strong> und einer unabhängigen <strong>Literaturakademie in eigener Regie</strong> für Austausch, Handwerk und Schreibkunst.
+        </p>
+        <div class="tag-list">
+          <span class="tag">18 Mitglieder</span>
+          <span class="tag">Literaturakademie</span>
+          <span class="tag">7-W-Analysen</span>
+          <span class="tag">Werk-Katalog</span>
+        </div>
+      </div>
+      <a href="https://autoren-multiversum.de" target="_blank" class="deco-btn">Community & Akademie öffnen →</a>
+    </article>
+
+    <!-- WELT 4: INTERNATIONALE BÜHNE & MEHRSPRACHIGER KATALOG -->
+    <article class="world-card" id="international">
+      <div>
+        <div class="world-domain">Welt 4 · autoren-multiversum.com</div>
+        <h2>Internationale Bühne & Katalog</h2>
+        <div class="media-strip">
+          <div class="logo-placeholder">Platzhalter<br>Cover 1</div>
+          <div class="logo-placeholder">Platzhalter<br>Cover 2</div>
+          <div class="logo-placeholder">Platzhalter<br>Cover 3</div>
+        </div>
+        <p>
+          Die reine, konzentrierte Bühne aller 18 Mitglieder für internationale Leserinnen, Verlage und Agenturen: Unser mehrsprachiger Werk-Katalog mit Leseproben in <strong>Deutsch, Englisch, Polnisch und Französisch</strong>.
+        </p>
+        <div class="tag-list">
+          <span class="tag">18-Köpfiger Katalog</span>
+          <span class="tag">DE · EN · PL · FR</span>
+          <span class="tag">Direkte Leseproben</span>
+        </div>
+      </div>
+      <a href="https://autoren-multiversum.com" target="_blank" class="deco-btn">Internationalen Katalog öffnen →</a>
+    </article>
+
+    <!-- WELT 5: DIGITAL- & BUCH-AGENTUR (JEY BEE & TEAM) -->
+    <article class="world-card full-span" id="agentur">
+      <div>
+        <div class="world-domain">Welt 5 · Digital- & Buch-Agentur („Jey Bee & Team“)</div>
+        <h2>Rundum-Service für analoge Autorinnen & Autoren</h2>
+        <p>
+          Sie schreiben am liebsten auf Papier oder im stillen Kämmerlein und möchten die digitale Welt lieber Profis überlassen? Unser eingespieltes Team – Webdesignerin <strong>Jey Bee</strong> und <strong>zwei erfahrene Übersetzerinnen</strong> – übernimmt das Vollprogramm: vom Buchsatz und der Formatierung über eigene Webseiten bis hin zu Veröffentlichung und Social-Media-Gestaltung.
+        </p>
+        <div class="tag-list">
+          <span class="tag">Webseiten (Jey Bee)</span>
+          <span class="tag">2 Übersetzerinnen</span>
+          <span class="tag">Buch-Formatierung & Satz</span>
+          <span class="tag">Herausgabe & Release</span>
+          <span class="tag">Social-Media-Gestaltung</span>
+        </div>
+      </div>
+      <a href="#kontakt-formular" class="deco-btn crimson">Vollprogramm unverbindlich anfragen ↓</a>
+    </article>
+
+  </main>
+
+  <!-- VOLLPROGRAMM & NETLIFY FORMULAR -->
+  <section class="agency-section" id="kontakt-formular">
+    <div class="agency-box">
+      <h2>Das Vollprogramm für analoge Autor:innen</h2>
+      <p class="agency-lead">
+        Konzentrieren Sie sich ganz auf Ihr Manuskript – wir kümmern uns um Technik, Gestaltung und internationale Reichweite.
+      </p>
+
+      <div class="services-grid">
+        <div class="service-pill">
+          <strong>Webseiten & Portfolios</strong>
+          Individuelle Autorenseiten von Webdesignerin Jey Bee.
+        </div>
+        <div class="service-pill">
+          <strong>Übersetzungen</strong>
+          Professionelle Übertragung durch unsere zwei Übersetzerinnen.
+        </div>
+        <div class="service-pill">
+          <strong>Buch-Formatierung & Release</strong>
+          Sauberer Buchsatz für Print & E-Book bis zur Veröffentlichung.
+        </div>
+        <div class="service-pill">
+          <strong>Social-Media-Auftritt</strong>
+          Stilvolle Grafiken, Teaser & visuelle Begleitung für Ihre Bücher.
+        </div>
+      </div>
+
+      <form name="agentur-anfrage" method="POST" data-netlify="true" class="netlify-form">
+        <input type="hidden" name="form-name" value="agentur-anfrage" />
+        <input type="text" name="name" placeholder="Ihr Name / Pseudonym *" required />
+        <input type="email" name="email" placeholder="Ihre E-Mail-Adresse *" required />
+        <select name="leistung">
+          <option value="Komplettpaket">Interesse an: Komplettprogramm (Buch & Digital)</option>
+          <option value="Webdesign Jey Bee">Interesse an: Eigene Autoren-Webseite (Jey Bee)</option>
+          <option value="Uebersetzung">Interesse an: Buch-Übersetzung</option>
+          <option value="Formatierung & Herausgabe">Interesse an: Buch-Formatierung & Veröffentlichung</option>
+          <option value="Social Media">Interesse an: Social-Media-Gestaltung</option>
+        </select>
+        <textarea name="nachricht" rows="3" placeholder="Erzählen Sie uns kurz von Ihrem Buchprojekt..."></textarea>
+        <button type="submit" class="submit-gold">Anfrage an unser Team senden →</button>
+      </form>
+    </div>
+	      <div class="services-grid">
+        <div class="service-pill">
+          <strong>Webseiten & Portfolios</strong>
+          Individuelle Autorenseiten von Webdesignerin Jey Bee (inkl. Formular & Rechtstexten).
+          <div style="color: var(--gold); font-weight: 700; margin-top: 0.6rem; font-size: 0.95rem;">
+            Richtpreis: ab 290 €
+          </div>
+        </div>
+
+        <div class="service-pill">
+          <strong>Corporate Identity & Social Media</strong>
+          Farbwelt, Siegel/Logo & stilvolle Grafik-Vorlagen für Instagram & Co.
+          <div style="color: var(--gold); font-weight: 700; margin-top: 0.6rem; font-size: 0.95rem;">
+            Richtpreis: ab 240 €
+          </div>
+        </div>
+
+        <div class="service-pill">
+          <strong>Buch-Formatierung & Release</strong>
+          Sauberer Buchsatz für Print & E-Book bis zur Veröffentlichung.
+          <div style="color: var(--gold); font-weight: 700; margin-top: 0.6rem; font-size: 0.95rem;">
+            Richtpreis: ab 190 €
+          </div>
+        </div>
+
+        <div class="service-pill">
+          <strong>Literarische Übersetzung</strong>
+          Einfühlsame Übertragung (DE · EN · PL · FR) durch unsere 2 Übersetzerinnen.
+          <div style="color: var(--gold); font-weight: 700; margin-top: 0.6rem; font-size: 0.95rem;">
+            Klappentext-Set ab 49 € · Werke n. Umfang
+          </div>
+        </div>
+      </div>
+
+      <!-- Hervorgehobener Allround-Kasten -->
+      <div style="background: rgba(216, 180, 103, 0.08); border: 1px solid var(--gold); border-radius: 14px; padding: 1.3rem 1.5rem; margin-bottom: 2rem; text-align: center;">
+        <div style="font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.06em;">
+          ✦ DAS ALLROUND-PAKET (ANALOG → DIGITAL) · AB 690 € ✦
+        </div>
+        <p style="font-size: 0.86rem; color: var(--text); margin-top: 0.35rem;">
+          Alles aus einer Hand: Eigene Autoren-Webseite + kompletter Buchsatz (Print & E-Book) + Social-Media-Startset.
+        </p>
+        <span style="display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.4rem;">
+          Alle Preise sind unverbindliche Richtpreise (je nach Buchumfang und Sonderwünschen).
+        </span>
+      </div>
+
+  </section>
+
+ <section id="contact" style="text-align: center;">
+        <h2>Kontakt</h2>
+        <p>Schreiben Sie uns, bevor es die Geister tun!</p>
+        <a href="mailto:post@autoren-multiversum.de" class="cta-button">Flaschenpost senden</a>
+    </section>
+	
+ <!-- FOOTER & LEGAL -->
+<footer>
+  <p>&copy; Engine am KPB &plusmn;&sup3; Autoren-Multiversum | Ein generationenübergreifendes Netzwerk. D · A · CH · International</p>
+  <div style="margin-top: 8px;">
+    <a href="impressum.html">Impressum</a> | 
+    <a href="datenschutz.html">Datenschutzerklärung</a>
+  </div>
+  <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(189, 203, 208, 0.4); display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem;">
+    <span>Webdesign &amp; Umsetzung:</span>
+    <a href="agenturangebot.html" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: inherit; font-weight: 600;">
+      <img src="img/logo_artbecko_jey_bee.jpg" alt="Author Engine ARTBECKO" style="height: 22px; width: auto; vertical-align: middle;">
+      <span>ARTBECKO</span>
+    </a>
+  </div>
+</footer>
+
+
+</body>
+</html>

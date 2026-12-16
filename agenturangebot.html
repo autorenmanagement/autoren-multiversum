@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Titel im Browser-Tab & bei Google -->
+    <title>Agenturangebot | Engine am KPB ±³ – Das literarische Netzwerk</title>
+    
+    <!-- Suchmaschinen-Input (SEO) -->
+    <meta name="description" content="Das Autoren-Multiversum von Engine am KPB ±³: Ein generationenübergreifendes Netzwerk für Autorinnen, Schreibwerkstatt, kreative Tools, Wettbewerbe und Bücher.">
+    <meta name="author" content="Joanna Elisabeth Beck – Engine am KPB ±³">
+    <meta name="robots" content="index, follow">
+
+    <!-- Vorschau beim Teilen auf WhatsApp, Facebook, LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Autoren-Multiversum | Engine am KPB ±³">
+    <meta property="og:description" content="Entdecke unser literarisches Netzwerk, Schreibwerkzeuge, Quizze und Bücher.">
+    <meta property="og:image" content="favicon.png">
+    <meta property="og:locale" content="de_DE">
+
+    <!-- Favicon im Browser-Tab -->
+    <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root {
+      --bg-dark: #0e0e11;
+      --bg-card: #16161c;
+      --bg-input: #0b0b0e;
+      --gold: #d4af37;
+      --gold-soft: #b8962e;
+      --text-main: #eae6df;
+      --text-muted: #9e9a92;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.75;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .back-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .back-link:hover { opacity: 0.75; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: normal;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-top: 0.4rem;
+    }
+
+    /* 5-Teile-Übersicht */
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .part-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .part-badge span {
+      display: block;
+      color: var(--gold);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .part-badge strong {
+      font-weight: normal;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2.2rem;
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      color: var(--gold);
+      font-size: 1.35rem;
+      font-weight: normal;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+
+    h3 {
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: normal;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p { margin-bottom: 1rem; }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      color: var(--gold);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.45rem;
+    }
+
+    .hint {
+      display: block;
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.82rem;
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+      color: var(--text-main);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px dashed var(--gold);
+      border-radius: 4px;
+      padding: 1rem;
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .hidden-honeypot {
+      display: none;
+    }
+
+    .btn-submit {
+      display: inline-block;
+      width: 100%;
+      padding: 1rem 1.8rem;
+      background: var(--gold);
+      color: var(--bg-dark);
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .direct-mail {
+      text-align: center;
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+      margin-top: 1.2rem;
+    }
+
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+    }
+    /* Einheitliche Top-Navigation wie auf index.html */
+.top-bar {
+  border-bottom: 1px solid rgba(216, 180, 103, 0.28);
+  padding: 1rem 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(13, 15, 20, 0.88);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin-bottom: 2.5rem;
+}
+
+.brand-mini {
+  font-family: 'Cinzel', Georgia, serif;
+  color: #D8B467;
+  letter-spacing: 0.14em;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #A69E90;
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #D8B467;
+}
+
+.nav-back-btn {
+  color: #D8B467 !important;
+  border: 1px solid rgba(216, 180, 103, 0.45);
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.nav-back-btn:hover {
+  background: #D8B467;
+  color: #0D0F14 !important;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+<nav class="top-bar">
+  <a href="index.html" class="brand-mini">MULTIVERSUM · PORTAL</a>
+  <div class="nav-links">
+    <a href="index.html#danielle">Danielle</a>
+    <a href="index.html#anna">Anna</a>
+    <a href="index.html#community">Community</a>
+    <a href="index.html#international">International</a>
+    <a href="index.html#agentur">Jey Bee &amp; Team</a>
+    <a href="index.html" class="nav-back-btn">← Zurück zum Portal</a>
+  </div>
+</nav>
+
+
+    <header>
+      <div class="eyebrow">Welt 5 • Jey Bee &amp; Team • Buchgestaltung &amp; CI-Entwicklung</div>
+      <h1>Agenturangebot &amp; Buch-Briefing</h1>
+      <p class="subtitle">Vom Manuskript zum fertig gestalteten Buch – ganz ohne Technik-Stress.</p>
+    </header>
+
+    <div class="parts-grid">
+      <div class="part-badge">
+        <span>Teil 1</span>
+        <strong>Vorderdeckel</strong>
+      </div>
+      <div class="part-badge">
+        <span>Teil 2</span>
+        <strong>Vorderer Vorsatz</strong>
+      </div>
+      <div class="part-badge">
+        <span>Teil 3</span>
+        <strong>Buchrücken</strong>
+      </div>
+      <div class="part-badge">
+        <span>Teil 4</span>
+        <strong>Hinterdeckel</strong>
+      </div>
+      <div class="part-badge">
+        <span>Teil 5</span>
+        <strong>Hinterer Vorsatz</strong>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Sie kommen mit der Gestaltung nicht weiter?</h2>
+      <p>
+        Kein Problem! Sie müssen kein Computer-Experte sein. Füllen Sie einfach die Felder unten aus und laden Sie Ihr Foto hoch. Klicken Sie danach auf den Absende-Button – ich übernehme die komplette professionelle Entwicklung, den Buchsatz und die CI-Erstellung für Ihr Buch!
+      </p>
+    </section>
+
+    <section class="card">
+      <h3>Buch-Inhalte einfach eintragen</h3>
+
+      <form name="buch-briefing" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+        <input type="hidden" name="form-name" value="buch-briefing">
+
+        <p class="hidden-honeypot">
+          <label>Bitte dieses Feld leer lassen: <input name="bot-field"></label>
+        </p>
+
+        <div class="form-group">
+          <label for="autor-name">Ihr Name / Pseudonym *</label>
+          <span class="hint">Wie soll Ihr Name auf dem Buch stehen?</span>
+          <input type="text" id="autor-name" name="autor_name" placeholder="z. B. Danielle Krachtpantherbarre" required>
+        </div>
+
+        <div class="form-group">
+          <label for="autor-email">Ihre E-Mail-Adresse für Rückfragen *</label>
+          <span class="hint">Damit wir Ihnen Entwürfe und Ihr unverbindliches Angebot zusenden können.</span>
+          <input type="email" id="autor-email" name="email" placeholder="ihre-adresse@beispiel.de" required>
+        </div>
+
+        <div class="form-group">
+          <label for="buch-titel">Der Buchtitel &amp; Untertitel *</label>
+          <span class="hint">Kommt groß auf den Vorderdeckel (Teil 1).</span>
+          <input type="text" id="buch-titel" name="buch_titel" placeholder="Titel und optionaler Untertitel" required>
+        </div>
+
+        <div class="form-group">
+          <label for="buch-ruecken">Text für den Buchrücken (Teil 3)</label>
+          <span class="hint">Z. B. Kurzform des Titels, Nachname oder Verlagsname (VOG³HUB).</span>
+          <input type="text" id="buch-ruecken" name="buch_ruecken" placeholder="Kurzform für den Buchrücken">
+        </div>
+
+        <div class="form-group">
+          <label for="klappentext">Klappentext &amp; Genre (Teil 4)</label>
+          <span class="hint">Schreiben Sie hier einfach den Werbetext für die Rückseite Ihres Buches sowie das Genre hinein.</span>
+          <textarea id="klappentext" name="klappentext" placeholder="Ihr Klappentext für den Hinterdeckel..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="autorenfoto">Ihr Autorenfoto (Für den Hinterdeckel)</label>
+          <span class="hint">Klicken Sie unten auf das Feld, um Ihr Porträtbild vom Computer auszuwählen.</span>
+          <input type="file" id="autorenfoto" name="autorenfoto" accept="image/*">
+        </div>
+
+        <div class="form-group">
+          <label for="notizen">Besondere Wünsche oder Notizen</label>
+          <span class="hint">Hier können Sie alles reinschreiben, was Ihnen sonst noch wichtig ist (z. B. Farbwünsche, Art-Déco-Stil, Übersetzung, eigene Webseite).</span>
+          <textarea id="notizen" name="notizen" placeholder="Ihre Wünsche, Fragen oder Hinweise..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Buch-Briefing jetzt absenden →</button>
+
+        <p class="direct-mail">
+          Lieber direkt per E-Mail schreiben? Kein Problem: <a href="mailto:post@autoren-multiversum.de">post@autoren-multiversum.de</a>
+        </p>
+      </form>
+    </section>
+
+  <!-- FOOTER & LEGAL -->
+<footer>
+  <p>&copy; Engine am KPB &plusmn;&sup3; Autoren-Multiversum | Ein generationenübergreifendes Netzwerk. D · A · CH · International</p>
+  <div style="margin-top: 8px;">
+    <a href="impressum.html">Impressum</a> | 
+    <a href="datenschutz.html">Datenschutzerklärung</a>
+  </div>
+  <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(189, 203, 208, 0.4); display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem;">
+    <span>Webdesign &amp; Umsetzung:</span>
+    <a href="agenturangebot.html" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: inherit; font-weight: 600;">
+      <img src="img/logo_artbecko_jey_bee.jpg" alt="Author Engine ARTBECKO" style="height: 22px; width: auto; vertical-align: middle;">
+      <span>ARTBECKO</span>
+    </a>
+  </div>
+</footer>
+
+  </div>
+</body>
+</html>

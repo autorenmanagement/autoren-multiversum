@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOG HUB - Buch-Konfigurator</title>
+    <style>
+        body {
+            background-color: #0E0F12;
+            color: #FFF4DE;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d4af37;
+            font-family: 'Georgia', serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #a8927d;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .form-section {
+            background-color: #131418;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 30px;
+            text-align: left;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 5px;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #a8927d;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            background-color: #1C1D22;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: #FFF4DE;
+            font-size: 1rem;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+
+        textarea {
+            height: 100px;
+        }
+
+        .checkbox-group {
+            background-color: #1C1D22;
+            padding: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            color: #FFF4DE;
+            font-weight: normal;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .checkbox-label:last-child {
+            margin-bottom: 0;
+        }
+
+        .checkbox-label input {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: #d4af37;
+        }
+
+        .preis-box {
+            background: linear-gradient(135deg, #1C1D22 0%, #131418 100%);
+            border: 2px solid #d4af37;
+            padding: 20px;
+            text-align: center;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+
+        .preis-titel {
+            font-size: 0.9rem;
+            color: #a8927d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .preis-summe {
+            font-size: 2.2rem;
+            color: #d4af37;
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+            margin: 5px 0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #b38b4d 0%, #d4af37 100%);
+            color: #0E0F12;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1>Graph & Becker</h1>
+        <div class="subtitle">Buch-Konfigurator & Preiskalkulation</div>
+
+        <!-- FORMULAR AN DEINE E-MAIL -->
+        <form class="form-section" action="mailto:deine-email@beispiel.de" method="post" enctype="text/plain" id="buchForm">
+            
+            <!-- KOPIERBARER BUCH-STIL -->
+            <div class="form-group">
+                <label for="stil">1. Wählen Sie Ihr Cover-Modell:</label>
+                <div class="help-text">Bestimmt den Grundstil für den goldenen Art-Déco-Rahmen.</div>
+                <select id="stil" name="Design_Stil">
+                    <option value="Standard-Ziege">Modell: Die Gold-Ziege (The Golden Harvest)</option>
+                    <option value="Skelett">Modell: Edel & Mysteriös (Das Skelett mit Muskeln)</option>
+                    <option value="Claud">Modell: Historisch & Dramatisch (Lastenzinsen-Claud)</option>
+                    <option value="Dutzend">Modell: Surreal & Modern (Das Dutzend der Stille)</option>
+                </select>
+            </div>
+
+            <!-- GEWÜNSCHTES LAND / ÜBERSETZUNG -->
+            <div class="form-group">
+                <label for="land">2. Zielmarkt / Übersetzung wählen:</label>
+                <div class="help-text">In welchem Markt oder in welcher Sprache soll das Buch erscheinen?</div>
+                <select id="land" name="Ziel_Land">
+                    <option value="_D">_D : Deutschland (Originalfassung)</option>
+                    <option value="_E">_E : England / Großbritannien (Britisches Englisch)</option>
+                    <option value="_USA">_USA : Vereinigte Staaten (Amerikanisches Englisch)</option>
+                    <option value="_PL">_PL : Polen (Polnische Fassung)</option>
+                </select>
+            </div>
+
+            <!-- AUTOREN INFOS -->
+            <div class="form-group">
+                <label for="autor">Name des Autors:</label>
+                <input type="text" id="autor" name="Autor_Name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="titel">Buchtitel:</label>
+                <input type="text" id="titel" name="Buch_Titel" required>
+            </div>
+
+            <div class="form-group">
+                <label for="hinterdeckel">Klappentext (Rückseite):</label>
+                <textarea id="hinterdeckel" name="Rueckseite_Text" placeholder="Hier Text eintragen..." required></textarea>
+            </div>
+
+            <!-- SONDERWÜNSCHE BEREICH -->
+            <div class="form-group">
+                <label>Zusatz-Optionen & Sonderwünsche:</label>
+                <div class="help-text">Wählen Sie aus, wenn Sie Abweichungen vom Standard-Design wünschen.</div>
+                
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="opt_bild" name="Wunsch_Bildbearbeitung" value="89" onchange="berechnePreis()">
+                        Manuelle Bildbearbeitung / Eigenes Foto optimieren (+ 89,00 €)
+                    </label>
+                    
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="opt_layout" name="Wunsch_NeuesLayout" value="199" onchange="berechnePreis()">
+                        Völlig neues Cover-Konzept außerhalb des CI-Rahmens (+ 199,00 €)
+                    </label>
+                    
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="opt_express" name="Wunsch_Express" value="75" onchange="berechnePreis()">
+                        Express-Erstellung innerhalb von 48 Stunden (+ 75,00 €)
+                    </label>
+                </div>
+            </div>
+
+            <!-- AUTOMATISCHE LIVE-PREIS BOX -->
+            <div class="preis-box">
+                <div class="preis-titel">Voraussichtlicher Festpreis (inkl. CI-Basis)</div>
+                <div class="preis-summe" id="gesamtPreis">249,00 €</div>
+                <input type="hidden" id="versteckterPreis" name="Kalkulierter_Preis" value="249,00 €">
+                <div class="help-text" style="margin-bottom:0; margin-top:5px;">Zahlbar nach Freigabe des Entwurfs.</div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                🚀 Verbindliches Angebot anfordern
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- JAVASCRIPT FÜR DIE LIVE-BERECHNUNG -->
+    <script>
+        function berechnePreis() {
+            let basisPreis = 249;
+            let bildAufpreis = document.getElementById('opt_bild').checked ? parseFloat(document.getElementById('opt_bild').value) : 0;
+            let layoutAufpreis = document.getElementById('opt_layout').checked ? parseFloat(document.getElementById('opt_layout').value) : 0;
+            let expressAufpreis = document.getElementById('opt_express').checked ? parseFloat(document.getElementById('opt_express').value) : 0;
+            
+            let gesamt = basisPreis + bildAufpreis + layoutAufpreis + expressAufpreis;
+            
+            document.getElementById('gesamtPreis').innerText = gesamt.toFixed(2).replace('.', ',') + " €";
+            document.getElementById('versteckterPreis').value = gesamt.toFixed(2).replace('.', ',') + " €";
+        }
+    </script>
+<select id="stil" name="Design_Stil">
+    <option value="Phantom-Streets">Modell: Edel & Mysteriös (The Phantom Streets - Skelett)</option>
+    <option value="Golden-Harvest">Modell: Skurril & Gold (The Golden Harvest - Ziege)</option>
+    <option value="Claud">Modell: Historisch & Dramatisch (Lastenzinsen-Claud)</option>
+    <option value="Dutzend">Modell: Surreal & Modern (Das Dutzend der Stille)</option>
+</select>
+
+</body>
+</html>

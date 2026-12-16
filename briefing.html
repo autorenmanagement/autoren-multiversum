@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph & Becker - Buch-Konfigurator</title>
+    <style>
+        body {
+            background-color: #0E0F12;
+            color: #FFF4DE;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 45px 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d4af37;
+            font-family: 'Cinzel', 'Georgia', serif;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: #a8927d;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        /* 1. ÜBERSICHTS-BOXEN (BUCH-BESTANDTEILE) */
+        .portal-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            width: 100%;
+            margin-bottom: 50px;
+        }
+
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            width: 100%;
+        }
+
+        .presse-box-link {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            background-color: rgba(22, 20, 18, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            text-decoration: none;
+            box-sizing: border-box;
+            min-height: 90px;
+        }
+
+        .presse-box-link .annum {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #d4af37;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .presse-box-link .titel-text {
+            color: #a8927d;
+            font-size: 0.75rem;
+            font-family: 'Georgia', serif;
+            text-align: center;
+        }
+
+        /* INFOTEXT BEVOR ES LOSGEHT */
+        .info-aufruf {
+            background-color: rgba(212, 175, 55, 0.05);
+            border: 1px solid #d4af37;
+            padding: 25px;
+            text-align: left;
+            margin-bottom: 40px;
+            border-radius: 4px;
+        }
+
+        /* 2. FORMULAR STYLING - EXTREM ÜBERSICHTLICH */
+        .form-section {
+            background-color: #131418;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 35px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 4px;
+        }
+
+        .form-section h3 {
+            color: #d4af37;
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        /* Große, deutliche Beschriftungen für Laien */
+        label {
+            display: block;
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #a8927d;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        /* Große Eingabefelder, damit man leicht tippen kann */
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #1C1D22;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: #FFF4DE;
+            font-size: 1rem;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Edler Datei-Uploader für das Autorenfoto */
+        input[type="file"] {
+            color: #a8927d;
+            font-size: 0.9rem;
+            background: #1C1D22;
+            padding: 10px;
+            border: 1px dashed #d4af37;
+            width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+
+        /* RIESIGER ABSENDE-BUTTON */
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #b38b4d 0%, #d4af37 100%);
+            color: #0E0F12;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1>Agenturangebot</h1>
+        <div class="subtitle">Autoren-Multiversum Hub</div>
+
+        <!-- 1. DIE BUCH-BESTANDTEILE ALS SCHLICHTE BOXEN -->
+        <div class="portal-wrapper">
+            <div class="sub-grid">
+                <div class="presse-box-link">
+                    <span class="annum">Teil 1</span>
+                    <span class="titel-text">Vorderdeckel</span>
+                </div>
+                <div class="presse-box-link">
+                    <span class="annum">Teil 2</span>
+                    <span class="titel-text">Vorderer Vorsatz</span>
+                </div>
+                <div class="presse-box-link">
+                    <span class="annum">Teil 3</span>
+                    <span class="titel-text">Buchrücken</span>
+                </div>
+                <div class="presse-box-link">
+                    <span class="annum">Teil 4</span>
+                    <span class="titel-text">Hinterdeckel</span>
+                </div>
+                <div class="presse-box-link">
+                    <span class="annum">Teil 5</span>
+                    <span class="titel-text">Hinterer Vorsatz</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- DER AUFRUF BEI PROBLEMEN -->
+        <div class="info-aufruf">
+            <h3 style="color: #d4af37; margin-top: 0;">Sie kommen mit der Gestaltung nicht weiter?</h3>
+            <p style="margin: 0; color: #FFF4DE; line-height: 1.5;">
+                Kein Problem! Sie müssen kein Computer-Experte sein. Füllen Sie einfach die Felder unten aus und laden Sie Ihr Foto hoch. Klicken Sie danach auf den großen goldenen Knopf. Ich übernehme die komplette professionelle Entwicklung und CI-Erstellung für Ihr Buch!
+            </p>
+        </div>
+
+        <!-- 2. DAS AUTOMATISIERTE BRIEFING-FORMULAR -->
+        <!-- Ersetze 'deine-email@beispiel.de' mit deiner echten E-Mail-Adresse -->
+        <form class="form-section" action="mailto:deine-email@beispiel.de" method="post" enctype="text/plain">
+            
+            <h3>Buch-Inhalte einfach eintragen</h3>
+
+            <!-- Name des Autors -->
+            <div class="form-group">
+                <label for="autor">Ihr Name / Pseudonym:</label>
+                <div class="help-text">Wie soll Ihr Name auf dem Buch stehen?</div>
+                <input type="text" id="autor" name="Autor_Name" placeholder="Z.B. Helmut U. Becker" required>
+            </div>
+
+            <!-- Buchtitel -->
+            <div class="form-group">
+                <label for="titel">Der Buchtitel & Untertitel:</label>
+                <div class="help-text">Kommt groß auf den Vorderdeckel (Teil 1)</div>
+                <input type="text" id="titel" name="Buch_Titel" placeholder="Z.B. Das Geheimnis des Multiversums" required>
+            </div>
+
+            <!-- Inhalt für den Buchrücken -->
+            <div class="form-group">
+                <label for="ruecken">Text für den Buchrücken (Teil 3):</label>
+                <div class="help-text">Z.B. Kurzform des Titels oder Verlagsname (VOG³HUB)</div>
+                <input type="text" id="ruecken" name="Buchruecken_Text" placeholder="Z.B. VOG³HUB / Titelelement">
+            </div>
+
+            <!-- Klappentext für den Hinterdeckel -->
+            <div class="form-group">
+                <label for="hinterdeckel">Klappentext & Genre (Teil 4):</label>
+                <div class="help-text">Schreiben Sie hier einfach den Werbetext für die Rückseite Ihres Buches rein.</div>
+                <textarea id="hinterdeckel" name="Hinterdeckel_Klappentext" placeholder="Hier einfach losschreiben... Ein packender Kriminalroman aus dem Multiversum..." required></textarea>
+            </div>
+
+            <!-- Autorenfoto Hochladen -->
+            <div class="form-group">
+                <label for="foto">Ihr Autorenfoto (Für den Hinterdeckel):</label>
+                <div class="help-text">Klicken Sie unten auf das Feld, um Ihr Porträtbild vom Computer auszuwählen.</div>
+                <input type="file" id="foto" name="Autoren_Foto" accept="image/*">
+            </div>
+
+            <!-- Zusätzliche Wünsche (z.B. für den vorderen/hinteren Vorsatz) -->
+            <div class="form-group">
+                <label for="wuensche">Besondere Wünsche oder Notizen:</label>
+                <div class="help-text">Hier können Sie alles reinschreiben, was Ihnen sonst noch wichtig ist.</div>
+                <textarea id="wuensche" name="Zusatz_Notizen" placeholder="Z.B. Ich wünsche mir eine Landkarte im vorderen Vorsatz..."></textarea>
+            </div>
+
+            <!-- ABSENDE-BUTTON -->
